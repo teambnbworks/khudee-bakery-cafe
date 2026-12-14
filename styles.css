@@ -74,3 +74,22 @@ body:after{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;o
 @media(prefers-reduced-motion:reduce){
   .grid img,.story-photo img,.catering-pics img{transition:none!important}
 }
+
+
+/* Restore the original catering-image hover motion and reuse it on the other requested sections.
+   Keep the movement on the images themselves; do not tilt/rotate the surrounding cards. */
+.grid article:hover{transform:none}
+.grid img,.story-photo img,.catering-pics img{
+  transition:transform .4s ease,box-shadow .4s ease;
+  will-change:transform;
+}
+.grid article:hover img,
+.story-photo:hover img,
+.catering-pics img:hover{
+  transform:translateY(-12px) rotate(0deg);
+  box-shadow:0 20px 40px #65413224;
+}
+@media(hover:none),(pointer:coarse){
+  .grid img,.story-photo img,.catering-pics img{transition:none}
+  .grid article:hover img,.story-photo:hover img,.catering-pics img:hover{transform:none}
+}
