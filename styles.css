@@ -54,3 +54,23 @@ body:after{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;o
 .marquee{position:relative;overflow:hidden}.marquee:after{content:"✳  ✧  ✳  ✧  ✳  ✧  ✳";position:absolute;right:-20px;top:-26px;font-size:70px;color:#fff3;animation:marqueeSpark 12s linear infinite;pointer-events:none}@keyframes marqueeSpark{to{transform:translateX(-160px) rotate(20deg)}}
 @media(max-width:620px){header .logo{min-width:0;gap:8px}.logo-lockup strong{font-size:18px}.logo-lockup small{font-size:7px!important}.brand-logo{width:43px;height:43px}}
 @media(prefers-reduced-motion:reduce){.intro-loader{animation:none;opacity:0;visibility:hidden}.loader-food,.loader-title,.loader-orbit,.ambient,.hero:before,.hero:after,body:after{animation:none!important}}
+
+
+/* Consistent interactive image motion for menu, story and catering galleries */
+.grid img,.story-photo img,.catering-pics img{
+  transform-style:preserve-3d;
+  transform-origin:center center;
+  transition:rotate .28s ease,scale .28s ease,translate .28s ease,filter .28s ease,box-shadow .28s ease;
+  will-change:rotate,scale,translate;
+  backface-visibility:hidden;
+}
+.grid article:hover img,.story-photo:hover img,.catering-pics img:hover{
+  filter:saturate(1.06);
+  box-shadow:0 24px 48px #59362730;
+}
+@media(hover:none),(pointer:coarse){
+  .grid img,.story-photo img,.catering-pics img{transition:filter .25s ease,box-shadow .25s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .grid img,.story-photo img,.catering-pics img{transition:none!important}
+}
